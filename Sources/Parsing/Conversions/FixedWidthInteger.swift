@@ -42,8 +42,16 @@ extension Conversions {
     init() {}
 
     @inlinable
-    public func apply(_ input: Input) -> Output {
-      .init(input)
+    public func apply(_ input: Input) throws -> Output {
+      guard let output = Output(exactly: input.rounded(.towardZero))
+      else {
+        throw ConvertingError(
+          """
+          int: Failed to convert \(input) to \(Output.self).
+          """
+        )
+      }
+      return output
     }
 
     @inlinable
